@@ -1,6 +1,8 @@
 pipeline {
     agent any
-
+ tools {
+        go 'golang'
+    }
     stages {
         stage('Unit Tests - Backend') {
             steps {
