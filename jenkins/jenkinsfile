@@ -6,7 +6,7 @@ pipeline {
     stages {
         stage('Unit Tests - Backend') {
             steps {
-                dir('bug-tracker-backend') {
+                dir('bugtracker-backend') {
                      sh 'go test -v ./...'
                 }
             }
