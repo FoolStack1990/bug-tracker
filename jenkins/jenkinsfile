@@ -40,6 +40,7 @@ pipeline {
             }
         }
         stage('Api tests') {
+          steps {
             dir('tests-api') {    
             steps {
                 sh 'npm ci'
@@ -47,6 +48,7 @@ pipeline {
                 
             }
         }
+          }
     }
 }
 }
