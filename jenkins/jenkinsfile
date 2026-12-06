@@ -23,8 +23,9 @@ pipeline {
                      sh '''
                      npm ci --cache /tmp/npm-cache
                      npm test
-                     mkdir -p coverage
-                     mv coverage reports/
+                     mkdir -p reports
+                    rm -rf reports/coverage
+                    mv coverage reports/
                      '''
                 }
             }
