@@ -21,7 +21,7 @@ pipeline {
             steps {
                 dir('bugtracker-frontend') {
                      sh '''
-                     npm ci
+                     npm ci --cache /tmp/npm-cache
                      npm test
                      '''
                 }
