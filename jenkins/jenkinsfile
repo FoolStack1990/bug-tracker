@@ -39,5 +39,14 @@ pipeline {
                 }
             }
         }
+        stage('Api tests') {
+            dir('tests-api') {    
+            steps {
+                sh 'npm ci'
+                sh 'npx playwright test'
+                
+            }
+        }
     }
+}
 }
