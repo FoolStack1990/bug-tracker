@@ -42,12 +42,11 @@ pipeline {
         }
         stage('Api tests') {
           steps {
-            dir('tests-api') {    
-            steps {
-                sh 'npm ci'
-                sh 'npx playwright test'
-                
-            }
+            dir('tests-api') {   
+                sh '''     
+                npm ci
+                npx playwright test
+                '''  
         }
           }
     }
