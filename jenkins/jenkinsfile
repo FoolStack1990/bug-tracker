@@ -49,17 +49,17 @@ pipeline {
                 '''  
         }
           }
-    
-    post {
+           post {  
         always {
-           junit 'tests-api/test-results.xml'
-           publishHTML target: [
+          junit 'tests-api/test-results.xml/results.xml'
+          publishHTML target: [
                 reportDir: 'tests-api/playwright-report',
                 reportFiles: 'index.html',
                 reportName: 'API Test Report'
             ]
         }
-    }   
     }
+    }
+   
 }
 }
