@@ -49,7 +49,7 @@ pipeline {
                 '''  
         }
           }
-    }
+    
     post {
         always {
            junit 'tests-api/test-results.xml'
@@ -60,5 +60,6 @@ pipeline {
             ]
         }
     }   
+    }
 }
 }
