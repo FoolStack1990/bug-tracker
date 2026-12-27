@@ -84,7 +84,7 @@ pipeline {
 
 
 stage('Performance Tests') {
-  steps {
+  agent {
     docker{
         image 'grafana/k6:latest'
         reuseNode true
@@ -96,6 +96,15 @@ stage('Performance Tests') {
       sh '''
       k6 run script.js
       '''
+    }
+  }
+  post {
+    always {
+      publishHTML target: [
+        reportDir: 'tests-perf',
+        reportFiles: 'perf-results.html',
+        reportName: 'Performance Test Report'
+      ]
     }
   }
 }
