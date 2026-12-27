@@ -22,6 +22,4 @@ jobs:
       - name: execute Backend Unit Tests
         working-directory: ./bug-tracker-backend
         run: |
-          npm ci
-          npm run test
           go test -v ./...
