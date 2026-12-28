@@ -115,4 +115,28 @@ jobs:
               ## Frontend Test Coverage Report
               ```
               ${{ needs.unit-test-frontend.outputs.coverage }}
-              ```
+              ```create-coverage-comment:
+    if: github.event_name == 'pull_request'
+    needs: [unit-test-backend, unit-test-frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Create backend coverage comment
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          body: |
+            ## Backend Test Coverage Report
+            ```
+            ${{ needs.unit-test-backend.outputs.coverage }}
+            ```
+      - name: Create frontend coverage comment
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          body: |
+            ## Frontend Test Coverage Report
+            ```
+            ${{ needs.unit-test-frontend.outputs.coverage }}
+            ```
