@@ -68,6 +68,7 @@ jobs:
           cache-dependency-path: ./bugtracker-frontend/package-lock.json
 
       - name: Execute Frontend Unit Tests
+        id: test-frontend
         working-directory: ./bugtracker-frontend
         run: | 
           npm ci
