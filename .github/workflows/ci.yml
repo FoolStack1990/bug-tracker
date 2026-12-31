@@ -93,7 +93,7 @@ jobs:
 
   create-coverage-comment:
     if: github.event_name == 'pull_request'
-    needs: [unit-test-backend, unit-test-frontend]
+    needs: [unit-test-backend, unit-test-frontend, api-tests]
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -131,7 +131,26 @@ jobs:
           
 
       - name: Run API Tests
-        working-directory: ./tests/api
+        working-directory: ./tests-api
         run: |
           npm ci
           npx playwright test
+
+      - name: Stop Application
+        run: docker compose down
+
+      - name: Publish API tests results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-tests-results
+          path: ./tests-api/test-results/
+          retention-days: 30
+
+      - name: Publish API tests Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-tests-playwright-results
+          path: ./tests-api/playwright-report/
+          retention-days: 30
